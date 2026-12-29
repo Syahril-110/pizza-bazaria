@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bara Pizzeria</title>
+<meta name="claude:search" content="Website restoran pizza berbahasa Indonesia dengan menu, filter, keranjang pesanan, dan form reservasi. Tampilan elegan cokelat gelap, krem, dan emas. Contoh portofolio dengan data contoh.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero" id="beranda">
+  <nav class="nav">
+    <a href="#beranda" class="logo">Bara<span>Pizzeria</span></a>
+    <button class="burger" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+    <ul class="links">
+      <li><a href="#beranda" class="active">Beranda</a></li>
+      <li><a href="#signature">Signature</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#chef">Chef</a></li>
+      <li><a href="#reservasi">Reservasi</a></li>
+    </ul>
+    <button class="cart-btn">Pesanan <b id="count">0</b></button>
+  </nav>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1>Pizza Hangat dari Bara Api</h1>
+      <div class="divider">❦</div>
+      <p>Adonan yang difermentasi perlahan, saus tomat segar, dan keju yang meleleh sempurna. Dipanggang saat Anda memesan.</p>
+      <a href="#menu" class="btn">Lihat Menu ›</a>
+    </div>
+    <div class="hero-img"><img src="images/kayu.webp" alt="Pizza pepperoni dengan daun basil di meja kayu"></div>
+  </div>
+</header>
+
+<section class="signature" id="signature">
+  <img class="sig-img" src="images/irisan.webp" alt="Pizza sayur dengan irisan keju yang meleleh">
+  <div>
+    <h2>Signature Garden Supreme</h2>
+    <div class="divider">❦</div>
+    <p>Paprika tiga warna, bawang merah, zaitun hitam, dan mozzarella yang lumer di setiap tarikan.</p>
+    <button class="btn add" data-name="Garden Supreme" data-price="95000">Pesan · Rp95.000</button>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <h2 class="title">Menu Pilihan</h2>
+  <div class="divider center">❦</div>
+  <div class="filters">
+    <button class="on" data-f="all">Semua</button>
+    <button data-f="daging">Daging</button>
+    <button data-f="veg">Tanpa Daging</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="chef" id="chef">
+  <img src="images/papan.webp" alt="Pizza dengan mozzarella dan basil di papan kayu">
+  <div class="chef-text">
+    <h2>Dari Dapur Kami</h2>
+    <p>Setiap adonan dibentuk dengan tangan, diberi topping segar, lalu dipanggang sampai pinggirannya renyah dan harum.</p>
+    <div class="stats">
+      <div><strong>7</strong><span>Varian Pizza</span></div>
+      <div><strong>65rb</strong><span>Harga Mulai (Rp)</span></div>
+    </div>
+  </div>
+  <img src="images/kayu.webp" alt="Pizza pepperoni dilihat dari atas">
+</section>
+
+<section class="reserve" id="reservasi">
+  <h2 class="title">Reservasi Meja</h2>
+  <div class="divider center">❦</div>
+  <form id="form">
+    <label>Nama<input name="nama" required></label>
+    <label>Tanggal<input type="date" name="tanggal" required></label>
+    <label>Jam<input type="time" name="jam" min="11:00" max="22:00" required></label>
+    <label>Jumlah tamu<input type="number" name="tamu" min="1" max="20" value="2" required></label>
+    <button class="btn">Buat Pesan Reservasi</button>
+  </form>
+  <div id="result" hidden><p id="msg"></p><a class="btn" id="wa" target="_blank" rel="noopener">Kirim lewat WhatsApp</a></div>
+</section>
+
+<footer>
+  <div class="logo">Bara<span>Pizzeria</span></div>
+  <p>Jl. Contoh No. 10, Jakarta · Buka 11.00–22.00 · WA 0812-0000-0000</p>
+  <small>Situs contoh: nama, harga, dan kontak hanya ilustrasi.</small>
+</footer>
+
+<aside class="drawer" id="drawer" aria-label="Pesanan">
+  <div class="drawer-head"><h3>Pesanan Anda</h3><button id="close" aria-label="Tutup">✕</button></div>
+  <ul id="items"></ul>
+  <p class="total">Total <b id="total">Rp0</b></p>
+  <a class="btn" id="order" target="_blank" rel="noopener">Pesan lewat WhatsApp</a>
+</aside>
+<script src="script.js"></script>
+</body>
+</html>
